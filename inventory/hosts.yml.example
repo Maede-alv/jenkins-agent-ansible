@@ -1,0 +1,12 @@
+all:
+  children:
+    jenkins_agents:
+      hosts:
+        agent1:
+          ansible_host: "your-agent1-vm-ip"
+          ansible_user: "your-ssh-user"
+          ansible_ssh_private_key_file: "/path/to/your/private/key.pem"  # SSH key for VM
+        agent2:
+          ansible_host: "your-agent1-vm-ip"
+          ansible_user: "your-ssh-user"
+          ansible_ssh_private_key_file: "/path/to/your/private/key.pem"  # SSH key for VM                            

@@ -1,0 +1,63 @@
+---
+- name: Create Jenkins user
+  user:
+    name: jenkins
+    home: /home/jenkins
+    state: present
+    create_home: yes
+
+- name: Create Jenkins agent directory
+  file:
+    path: /home/jenkins/agent
+    state: directory
+    owner: jenkins
+    group: jenkins
+    mode: "0755"
+
+- name: Download Swarm client JAR from master
+  get_url:
+    url: "{{ master_url }}/swarm/swarm-client.jar"
+    dest: "/opt/swarm-client.jar"
+    mode: "0755"
+    username: "{{ agent_username }}"
+    password: "{{ agent_password }}"
+    force_basic_auth: true
+  register: download_result
+  ignore_errors: true
+
+- name: Fallback to downloading Swarm client JAR from repository
+  get_url:
+    url: "https://repo.jenkins-ci.org/releases/org/jenkins-ci/swarm/swarm-client/3.50/swarm-client-3.50.jar"
+    dest: "/opt/swarm-client.jar"
+    mode: "0755"
+  when: download_result.failed
+
+- name: Create Swarm startup script
+  template:
+    src: swarm-agent.sh.j2
+    dest: /opt/swarm-agent.sh
+    mode: "0755"
+  notify: Restart Jenkins Swarm service
+
+- name: Set up systemd service for Swarm agent
+  copy:
+    content: |
+      [Unit]
+      Description=Jenkins Swarm Agent
+      After=network.target
+
+      [Service]
+      ExecStart=/bin/bash /opt/swarm-agent.sh
+      Restart=always
+      User=jenkins
+
+      [Install]
+      WantedBy=multi-user.target
+    dest: /etc/systemd/system/jenkins-swarm.service
+  notify: Restart Jenkins Swarm service
+
+- name: Start and enable Swarm service
+  systemd:
+    name: jenkins-swarm.service
+    enabled: true
+    state: started

@@ -1,0 +1,9 @@
+---
+- name: Configure Jenkins Swarm Agents on Vagrant VMs
+  hosts: jenkins_agents
+  become: true
+  vars_files:
+    - vars/agents_config.yml
+  roles:
+    - common
+    - jenkins_agent

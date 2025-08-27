@@ -1,0 +1,16 @@
+#!/bin/bash
+set -e
+
+# Wait for Jenkins master to be ready
+until curl -s -f "{{ master_url }}/login" > /dev/null; do
+  echo "Waiting for Jenkins master to be available..."
+  sleep 5
+done
+
+java -jar /opt/swarm-client.jar \
+  -master {{ master_url }} \
+  -username {{ agent_username }} \
+  -password {{ agent_password }} \
+  -name {{ inventory_hostname }} \
+  -executors {{ executors }} \
+  -fsroot /home/jenkins/agent \

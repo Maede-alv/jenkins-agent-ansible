@@ -1,0 +1,5 @@
+---
+master_url: "your-master-vm-ip"
+agent_username: "agent_username"
+agent_password: "agent_password"
+executors: 2
