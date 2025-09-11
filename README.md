@@ -137,5 +137,5 @@ This will:
 
 ## Related Repositories
 
-* [jenkins-master-ansible](https://github.com/your-username/jenkins-master-ansible) – Automates Jenkins master setup
-* [jenkins-jobdsl](https://github.com/your-username/jenkins-jobdsl) – Job definitions as code
+* [jenkins-master-ansible](https://github.com/Maede-alv/jenkins-master-ansible) – Automates Jenkins master setup
+* [jenkins-jobdsl](https://github.com/Maede-alv/jenkins-jobdsl) – Job definitions as code
