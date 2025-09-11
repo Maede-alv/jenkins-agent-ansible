@@ -4,6 +4,31 @@ This repository automates the installation and configuration of **Jenkins Swarm 
 
 ---
 
+## Workflow
+
+```mermaid
+graph LR
+    A[Master Receives Job] --> B{Requires Label?}
+    B -->|Yes| C[Match Agent Labels]
+    B -->|No| D[All Agents Eligible]
+    C --> E{Agent Online?}
+    D --> E
+    E -->|No| F[Queue Job]
+    E -->|Yes| G{Executor Free?}
+    G -->|No| F
+    G -->|Yes| H[Assign Job]
+    H --> I[Run Build]
+    classDef master fill:#f4b400,stroke:#333,stroke-width:2px,color:#fff
+    classDef decision fill:#0288d1,stroke:#333,stroke-width:2px,color:#fff
+    classDef action fill:#4caf50,stroke:#333,stroke-width:2px,color:#fff
+    classDef wait fill:#d32f2f,stroke:#333,stroke-width:2px,color:#fff
+    class A master
+    class B,E,G decision
+    class C,D,H,I action
+    class F wait
+```
+---
+
 ## Features
 
 * Installs required dependencies (Java, curl)
